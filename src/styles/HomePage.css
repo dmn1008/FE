@@ -1,0 +1,96 @@
+/* Tùy chỉnh tiêu đề */
+.home-title {
+    color: #333;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Tùy chỉnh slider (giả định SliderComponent dùng class container) */
+.slider-container {
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.slider-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Tùy chỉnh thanh tìm kiếm */
+.search-row {
+    margin-bottom: 20px !important;
+}
+
+.search-row .ant-input-search {
+    width: 100% !important;
+    margin-bottom: 10px !important;
+}
+
+.search-row .ant-select {
+    width: 100% !important;
+    margin-bottom: 10px !important;
+}
+
+.search-row .ant-btn {
+    width: 100% !important;
+    background-color: #1890ff !important;
+    border-color: #1890ff !important;
+}
+
+.search-row .ant-btn:hover {
+    background-color: #40a9ff !important;
+    border-color: #40a9ff !important;
+}
+
+/* Tùy chỉnh danh mục nổi bật */
+.featured-categories .ant-card {
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.featured-categories .ant-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.featured-categories .ant-card .ant-typography {
+    margin: 0;
+}
+
+.featured-categories .ant-card .ant-typography-text {
+    color: #1890ff;
+    font-size: 14px;
+}
+
+.featured-categories .ant-card .ant-typography-title {
+    font-size: 16px;
+    color: #333;
+}
+
+/* Tùy chỉnh danh sách tin */
+.job-list .ant-card {
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.job-list .ant-card-meta-title {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.job-list .ant-card-meta-description .ant-typography-secondary {
+    font-size: 14px;
+}
+
+.job-list .ant-btn {
+    background-color: #1890ff;
+    border-color: #1890ff;
+}
+
+.job-list .ant-btn:hover {
+    background-color: #40a9ff;
+    border-color: #40a9ff;
+}
