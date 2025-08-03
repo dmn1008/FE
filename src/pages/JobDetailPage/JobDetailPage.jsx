@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Spin, Typography, message } from 'antd';
-import { getJobById } from '../../api/mockJobApi'; // ⬅️ mock gọi API
+import { Spin, message } from 'antd';
+import { getJobById } from '../../api/mockJobApi';
+import JobDetails from '../../components/JobDetails/JobDetails'; // ✅ Dùng giao diện đẹp
 
 const JobDetailPage = () => {
     const { id } = useParams();
+
+    console.log('ID từ URL:', id); // Log ID lấy từ params
+
     const [job, setJob] = useState(null);
     const [loading, setLoading] = useState(true);
 
@@ -12,8 +16,10 @@ const JobDetailPage = () => {
         const fetchJob = async () => {
             try {
                 const data = await getJobById(id);
+                console.log('Job fetched:', data); // Log dữ liệu job sau khi lấy được
                 setJob(data);
             } catch (error) {
+                console.error('Lỗi khi lấy job:', error); // Log lỗi chi tiết
                 message.error(error.message || 'Lỗi khi tải công việc');
             } finally {
                 setLoading(false);
@@ -23,17 +29,38 @@ const JobDetailPage = () => {
         fetchJob();
     }, [id]);
 
-    if (loading) return <Spin tip="Đang tải dữ liệu..." style={{ margin: '100px auto', display: 'block' }} />;
+    if (loading) {
+        console.log('Đang tải dữ liệu...'); // Log trạng thái loading
+        return <Spin tip="Đang tải dữ liệu..." style={{ margin: '100px auto', display: 'block' }} />;
+    }
 
-    if (!job) return <Typography.Text>Công việc không tồn tại</Typography.Text>;
+    if (!job) {
+        console.log('Không tìm thấy công việc với ID:', id); // Log khi không tìm thấy job
+        return <div style={{ padding: 24 }}>Công việc không tồn tại</div>;
+    }
 
     return (
-        <div style={{ padding: 24 }}>
-            <Typography.Title>{job.title}</Typography.Title>
-            <Typography.Paragraph><strong>Công ty:</strong> {job.company}</Typography.Paragraph>
-            <Typography.Paragraph><strong>Địa điểm:</strong> {job.location}</Typography.Paragraph>
-            <Typography.Paragraph><strong>Mô tả:</strong> {job.description}</Typography.Paragraph>
-        </div>
+        <JobDetails
+            title={job.title}
+            salary={job.salary || "Thỏa thuận"}
+            deadline={job.deadline || "Không rõ"}
+            location={job.location || "Không rõ"}
+            views={job.views || 0}
+            position={job.position || "Không rõ"}
+            type={job.type || "Không rõ"}
+            education={job.education || "Không yêu cầu"}
+            skills={job.skills || "Không rõ"}
+            quantity={job.quantity || 1}
+            duration={job.duration || "Không rõ"}
+            workplace={job.workplace || "Không rõ"}
+            description={
+                Array.isArray(job.description)
+                    ? job.description
+                    : [job.description || "Không có mô tả."]
+            }
+            requirements={job.requirements || ["Không có yêu cầu cụ thể."]}
+            benefits={job.benefits || ["Chưa rõ quyền lợi."]}
+        />
     );
 };
 

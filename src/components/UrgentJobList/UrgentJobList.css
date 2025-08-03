@@ -1,0 +1,24 @@
+.urgent-jobs-section {
+    margin-top: 40px;
+    padding: 20px;
+    background-color: #fff8f6;
+    border: 1px solid #ffd6d6;
+    border-radius: 8px;
+}
+
+.urgent-jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.urgent-job-card {
+    border: 1px solid #ff7a7a;
+    padding: 16px;
+    border-radius: 6px;
+    background: #fff0f0;
+}
+
+.urgent-job-card h3 {
+    color: #d80000;
+}

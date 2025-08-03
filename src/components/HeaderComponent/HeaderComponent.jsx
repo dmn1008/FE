@@ -1,38 +1,36 @@
-import { Col, Input } from 'antd';
 import React from 'react';
-import {
-    AccountHeader,
-    TextHeader,
-    WapperHeader,
-    ButtonSignUp,
-    ButtonSignIn,
-    NavLink
-} from './style';
+import { Input } from 'antd';
 
 const { Search } = Input;
 
 const HeaderComponent = () => {
     return (
-        <div>
-            <WapperHeader justify="space-between" align="middle">
-                <Col span={6}>
-                    <TextHeader>Tìm Việc Thật Dễ</TextHeader>
-                </Col>
-                <Col span={12}>
-                    <div style={{ display: 'flex', gap: '24px', alignItems: 'center', paddingLeft: '20px' }}>
-                        <NavLink href="#">Tìm việc làm</NavLink>
-                        <NavLink href="#">Công Ty</NavLink>
-
-                    </div>
-                </Col>
-                <Col span={6}>
-                    <AccountHeader>
-                        <ButtonSignUp>Đăng ký</ButtonSignUp>
-                        <ButtonSignIn>Đăng nhập</ButtonSignIn>
-                    </AccountHeader>
-                </Col>
-            </WapperHeader>
-        </div>
+        <header className="bg-white shadow-md py-4">
+            <div className="container mx-auto px-4 flex justify-between items-center">
+                {/* Logo/Brand */}
+                <div className="text-3xl font-extrabold text-gray-800">
+                    Tìm Việc Thật Dễ
+                </div>
+                {/* Navigation Links */}
+                <div className="flex gap-6 items-center">
+                    <a href="#" className="text-gray-600 hover:text-blue-500 text-xl font-medium transition duration-200">
+                        Tìm việc làm
+                    </a>
+                    <a href="#" className="text-gray-600 hover:text-blue-500 text-xl font-medium transition duration-200">
+                        Công Ty
+                    </a>
+                </div>
+                {/* Account Actions */}
+                <div className="flex gap-4">
+                    <button className="bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition duration-200 font-semibold text-lg">
+                        Đăng ký
+                    </button>
+                    <button className="bg-transparent border border-blue-600 text-blue-600 px-8 py-4 rounded-lg hover:bg-blue-50 transition duration-200 font-semibold text-lg">
+                        Đăng nhập
+                    </button>
+                </div>
+            </div>
+        </header>
     );
 };
 
